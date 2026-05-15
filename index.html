@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muga Silk — Golden Threads of Assam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold:       #C8922A;
+      --gold-light: #E8B84B;
+      --gold-pale:  #F5DFA0;
+      --ink:        #1A1208;
+      --parchment:  #FAF4E8;
+      --rust:       #8B3A1C;
+      --sage:       #4A5E44;
+      --cream:      #FDF8EE;
+      --border:     rgba(200,146,42,0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 40px;
+      background: rgba(250,244,232,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--gold); letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--ink); text-decoration: none; opacity: 0.65;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; place-items: center;
+      position: relative; overflow: hidden;
+      padding: 120px 40px 80px;
+    }
+    .hero-texture {
+      position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(200,146,42,0.06) 39px, rgba(200,146,42,0.06) 40px),
+        repeating-linear-gradient(0deg,  transparent, transparent 39px, rgba(200,146,42,0.06) 39px, rgba(200,146,42,0.06) 40px);
+    }
+    .hero-glow {
+      position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+      width: 900px; height: 900px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,146,42,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; text-align: center; max-width: 820px; }
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 700; line-height: 1.05;
+      color: var(--ink); margin-bottom: 12px;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+    .hero-title em {
+      font-style: italic; color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 1.25rem; font-weight: 300; font-style: italic;
+      color: var(--rust); margin-bottom: 36px; letter-spacing: 0.03em;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .hero-stats {
+      display: flex; gap: 48px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 48px;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; font-weight: 700; color: var(--gold); display: block;
+    }
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--ink); opacity: 0.55; margin-top: 4px; display: block;
+    }
+    .hero-cta {
+      display: inline-flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp 0.8s 0.6s ease both;
+    }
+    .btn {
+      padding: 14px 32px; border-radius: 2px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+      text-decoration: none; transition: all 0.2s; cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--gold); color: var(--cream);
+    }
+    .btn-primary:hover { background: var(--rust); }
+    .btn-outline {
+      background: transparent; color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+    .btn-outline:hover { background: var(--gold); color: var(--cream); }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 100px 40px; }
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px; display: block;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700; line-height: 1.15; color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 1.15rem; font-weight: 300; color: var(--ink);
+      opacity: 0.7; max-width: 560px; line-height: 1.75;
+    }
+    .section-header { margin-bottom: 64px; }
+
+    /* ── PROBLEM ── */
+    #problem { background: var(--ink); color: var(--cream); }
+    #problem .section-label { color: var(--gold-light); }
+    #problem .section-title { color: var(--cream); }
+    #problem .section-desc { color: var(--cream); opacity: 0.65; }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px; margin-bottom: 80px;
+    }
+    .problem-card {
+      background: rgba(255,255,255,0.04);
+      padding: 40px 32px;
+      border-top: 2px solid;
+      transition: background 0.25s;
+    }
+    .problem-card:hover { background: rgba(255,255,255,0.07); }
+    .problem-card.climate  { border-color: #5BA4CF; }
+    .problem-card.market   { border-color: #E8B84B; }
+    .problem-card.youth    { border-color: #F47560; }
+    .problem-icon { font-size: 2.2rem; margin-bottom: 20px; display: block; }
+    .problem-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; margin-bottom: 12px; color: var(--cream);
+    }
+    .problem-card p {
+      font-size: 1rem; opacity: 0.65; line-height: 1.7;
+    }
+
+    .rca-wrap {
+      margin-top: 60px;
+      border: 1px solid rgba(200,146,42,0.2);
+      overflow: hidden; border-radius: 2px;
+    }
+    .rca-label {
+      padding: 16px 24px;
+      background: rgba(200,146,42,0.08);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold-light);
+      border-bottom: 1px solid rgba(200,146,42,0.15);
+    }
+    .rca-img-wrap { overflow: auto; max-height: 520px; cursor: zoom-in; }
+    .rca-img-wrap img { width: 100%; display: block; }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--parchment); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .weaver-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+    }
+    .weaver-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(200,146,42,0.12);
+    }
+    .card-photo {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover;
+      display: block; background: var(--gold-pale);
+      position: relative;
+    }
+    .card-photo-placeholder {
+      width: 100%; aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--gold-pale), rgba(200,146,42,0.15));
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px;
+    }
+    .card-photo-placeholder span { font-size: 3rem; }
+    .card-photo-placeholder p {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); opacity: 0.7;
+    }
+    .card-video-badge {
+      position: absolute; bottom: 12px; right: 12px;
+      background: var(--gold); color: var(--cream);
+      font-family: 'DM Mono', monospace; font-size: 0.58rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 5px 10px; display: flex; align-items: center; gap: 5px;
+    }
+    .card-body { padding: 24px; }
+    .card-village {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
+    }
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700; color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .card-craft-tag {
+      display: inline-block;
+      background: rgba(200,146,42,0.1); color: var(--rust);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 4px 10px; margin-bottom: 14px;
+    }
+    .card-story {
+      font-size: 1rem; line-height: 1.7; color: var(--ink); opacity: 0.75;
+      font-style: italic;
+    }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+    }
+    .card-years {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--ink); opacity: 0.5;
+    }
+    .card-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold); background: none; border: none; cursor: pointer;
+      padding: 0; text-decoration: underline; text-underline-offset: 3px;
+    }
+
+    /* ── CRAFT PASSPORT ── */
+    #passport { background: var(--cream); }
+    .passport-demo-wrap {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: start;
+    }
+    @media (max-width: 800px) { .passport-demo-wrap { grid-template-columns: 1fr; } }
+
+    .passport-card {
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .passport-card-header {
+      background: var(--gold);
+      padding: 24px 28px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .passport-card-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; color: var(--cream); font-weight: 700;
+    }
+    .passport-card-header span {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem; color: rgba(255,255,255,0.7);
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .passport-meta {
+      padding: 20px 28px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px; border-bottom: 1px solid var(--border);
+    }
+    .meta-field label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); display: block; margin-bottom: 3px;
+    }
+    .meta-field span {
+      font-size: 0.95rem; font-weight: 600; color: var(--ink);
+    }
+    .passport-timeline { padding: 20px 28px; }
+    .timeline-step {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 14px 0; position: relative;
+    }
+    .timeline-step:not(:last-child)::after {
+      content: '';
+      position: absolute; left: 15px; top: 40px;
+      width: 1px; height: calc(100% - 12px);
+      background: var(--border);
+    }
+    .step-dot {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--gold); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; color: var(--cream); font-weight: 700; z-index: 1;
+    }
+    .step-dot.done { background: var(--sage); }
+    .step-dot.active { background: var(--gold); box-shadow: 0 0 0 4px rgba(200,146,42,0.2); }
+    .step-dot.pending { background: transparent; border: 1.5px solid var(--border); color: var(--ink); opacity: 0.4; }
+    .step-content { flex: 1; padding-top: 4px; }
+    .step-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--ink); margin-bottom: 3px;
+    }
+    .step-artisan { font-size: 0.95rem; font-style: italic; color: var(--rust); }
+    .step-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem; color: var(--ink); opacity: 0.45;
+      margin-top: 2px;
+    }
+    .step-verified {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(74,94,68,0.12); color: var(--sage);
+      font-family: 'DM Mono', monospace; font-size: 0.55rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 3px 8px; margin-top: 5px; border-radius: 2px;
+    }
+
+    .passport-qr-wrap {
+      margin: 16px 28px 24px;
+      display: flex; align-items: center; gap: 20px;
+      padding: 16px; border: 1px dashed var(--border);
+    }
+    .qr-box {
+      width: 70px; height: 70px; background: var(--ink);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .qr-box svg { width: 50px; height: 50px; }
+    .qr-text label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); display: block; margin-bottom: 4px;
+    }
+    .qr-text p { font-size: 0.85rem; color: var(--ink); opacity: 0.65; }
+
+    /* passport right side */
+    .passport-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; margin-bottom: 16px; color: var(--ink);
+    }
+    .passport-info p { font-size: 1.05rem; line-height: 1.8; opacity: 0.72; margin-bottom: 20px; }
+    .passport-features { list-style: none; }
+    .passport-features li {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+      font-size: 1rem; line-height: 1.6; opacity: 0.8;
+    }
+    .passport-features li:last-child { border-bottom: none; }
+    .feat-icon { flex-shrink: 0; color: var(--gold); margin-top: 2px; }
+
+    /* ── SOLUTION OVERVIEW ── */
+    #solution {
+      background: linear-gradient(160deg, var(--ink) 0%, #2A1A08 100%);
+      color: var(--cream);
+    }
+    #solution .section-label { color: var(--gold-light); }
+    #solution .section-title { color: var(--cream); }
+    #solution .section-desc { color: var(--cream); opacity: 0.6; }
+
+    .solution-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px; margin-top: 60px;
+    }
+    .solution-tile {
+      padding: 32px; border: 1px solid rgba(200,146,42,0.2);
+      position: relative; overflow: hidden;
+      transition: border-color 0.25s;
+    }
+    .solution-tile:hover { border-color: var(--gold); }
+    .solution-tile::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(200,146,42,0.06), transparent);
+    }
+    .tile-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 4px 10px; margin-bottom: 16px; display: inline-block;
+      border: 1px solid;
+    }
+    .tile-tag.soc { color: #5BA4CF; border-color: rgba(91,164,207,0.4); }
+    .tile-tag.des { color: #B8D96B; border-color: rgba(184,217,107,0.4); }
+    .tile-tag.mkt { color: #F47560; border-color: rgba(244,117,96,0.4); }
+    .tile-tag.pol { color: var(--gold-light); border-color: rgba(232,184,75,0.4); }
+    .solution-tile h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; color: var(--cream); margin-bottom: 10px; font-weight: 700;
+    }
+    .solution-tile p {
+      font-size: 0.95rem; opacity: 0.55; line-height: 1.7;
+    }
+    .tile-num {
+      position: absolute; right: 20px; bottom: 16px;
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; font-weight: 700; color: rgba(200,146,42,0.08);
+      line-height: 1;
+    }
+
+    /* ── QUOTE ── */
+    .quote-section {
+      background: var(--gold);
+      padding: 80px 40px; text-align: center;
+    }
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3vw, 2.2rem); font-style: italic;
+      color: var(--cream); max-width: 740px; margin: 0 auto 24px;
+      line-height: 1.5;
+    }
+    .quote-attr {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink); color: var(--cream);
+      padding: 60px 40px 40px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 48px; margin-bottom: 56px;
+    }
+    @media (max-width: 700px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-brand { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--gold); margin-bottom: 12px; }
+    .footer-desc { font-size: 0.9rem; opacity: 0.5; line-height: 1.7; max-width: 300px; }
+    footer h4 {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+    }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 10px; }
+    footer ul a { color: var(--cream); opacity: 0.5; text-decoration: none; font-size: 0.92rem; transition: opacity 0.2s; }
+    footer ul a:hover { opacity: 1; }
+    .footer-bottom {
+      padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem; letter-spacing: 0.1em; opacity: 0.35;
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(26,18,8,0.85); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: var(--cream);
+      max-width: 680px; width: 100%;
+      max-height: 90vh; overflow-y: auto;
+    }
+    .modal-header {
+      background: var(--gold); padding: 24px 28px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-header h2 { font-family: 'Playfair Display', serif; color: var(--cream); font-size: 1.5rem; }
+    .modal-close {
+      background: none; border: none; color: var(--cream);
+      font-size: 1.8rem; cursor: pointer; line-height: 1; padding: 0;
+    }
+    .modal-body { padding: 32px; }
+    .modal-body p { font-size: 1.05rem; line-height: 1.8; opacity: 0.75; margin-bottom: 16px; }
+    .modal-meta {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      margin-bottom: 24px;
+    }
+    .modal-meta-field label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); display: block; margin-bottom: 4px;
+    }
+    .modal-meta-field span { font-size: 1rem; font-weight: 600; }
+    .modal-quote {
+      border-left: 3px solid var(--gold);
+      padding: 16px 20px; margin: 24px 0;
+      background: var(--parchment);
+      font-style: italic; font-size: 1.1rem; line-height: 1.7;
+      color: var(--rust);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* weave pattern decorative */
+    .weave-divider {
+      height: 6px;
+      background: repeating-linear-gradient(90deg,
+        var(--gold) 0px, var(--gold) 8px,
+        var(--rust) 8px, var(--rust) 16px,
+        var(--gold-pale) 16px, var(--gold-pale) 24px,
+        var(--rust) 24px, var(--rust) 32px
+      );
+      opacity: 0.6;
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 14px 20px; }
+      .nav-links { gap: 20px; }
+      section { padding: 72px 20px; }
+      .hero { padding: 100px 20px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">मुगा · Muga Silk</a>
+  <ul class="nav-links">
+    <li><a href="#problem">Challenges</a></li>
+    <li><a href="#gallery">Weavers</a></li>
+    <li><a href="#passport">Craft Passport</a></li>
+    <li><a href="#solution">Solutions</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-texture"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">🧵 Assam's Living Heritage · Field Research 2026</p>
+    <h1 class="hero-title">The <em>Golden Threads</em><br>of Assam</h1>
+    <p class="hero-sub">Voices, challenges & futures of the Muga Silk weaving community</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">95%</span>
+        <span class="stat-label">of India's Muga output</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3.19L</span>
+        <span class="stat-label">families employed</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">9,935</span>
+        <span class="stat-label">sericulture villages</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">₹21K</span>
+        <span class="stat-label">per kg (from ₹800 in 1990s)</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#gallery" class="btn btn-primary">Meet the Weavers</a>
+      <a href="#passport" class="btn btn-outline">Craft Passport</a>
+    </div>
+  </div>
+</section>
+
+<div class="weave-divider"></div>
+
+<!-- PROBLEM SECTION -->
+<section id="problem">
+  <div class="section-header reveal">
+    <span class="section-label">The Crisis</span>
+    <h2 class="section-title">Three Forces Unravelling<br>a Golden Craft</h2>
+    <p class="section-desc">Field interviews and peer-reviewed research (2021–2025) converge on the same diagnosis: climate, counterfeiting, and generational abandonment.</p>
+  </div>
+
+  <div class="problem-grid">
+    <div class="problem-card climate reveal">
+      <span class="problem-icon">🌧️</span>
+      <h3>Climate Disruption</h3>
+      <p>Muga silkworms are acutely sensitive to heat and rain. Erratic monsoons disrupt rearing cycles and make sun-drying cocoons unreliable. Weavers resort to firewood ovens — adding cost and carbon — just to maintain production.</p>
+    </div>
+    <div class="problem-card market reveal">
+      <span class="problem-icon">🏷️</span>
+      <h3>Market Counterfeiting</h3>
+      <p>Authentic Muga designs are copied onto cheap synthetics and sold at a fraction of the price. Despite a GI tag since 2006, enforcement is minimal and buyer awareness is almost zero. Genuine weavers lose both income and reputation.</p>
+    </div>
+    <div class="problem-card youth reveal">
+      <span class="problem-icon">🚪</span>
+      <h3>Youth Exodus</h3>
+      <p>"They don't have the patience to sit and weave for long hours." Children of master weavers leave for hotels and urban service jobs. Without succession, centuries of craft knowledge will disappear within a generation.</p>
+    </div>
+  </div>
+
+  <div class="rca-wrap reveal">
+    <div class="rca-label">📊 Root Cause Analysis — Decline of Muga Silk Weaving Industry</div>
+    <div class="rca-img-wrap">
+      <img src="assets/rca.png" alt="Root Cause Analysis diagram showing interconnected causes of Muga Silk industry decline including environmental challenges, structural causality, market counterfeiting, hard working conditions, and low government investment" />
+    </div>
+  </div>
+</section>
+
+<div class="weave-divider"></div>
+
+<!-- QUOTE -->
+<div class="quote-section">
+  <p class="quote-text">"Designs made on genuine Muga silk get copied and woven on cheap material. Gullible customers get cheated. I am the only one doing this job in my house and have been doing it since childhood."</p>
+  <p class="quote-attr">— Field Artisan, Upper Assam · Primary Interview, 2025</p>
+</div>
+
+<!-- WEAVER GALLERY -->
+<section id="gallery">
+  <div class="section-header reveal">
+    <span class="section-label">Maker Stories — SOC</span>
+    <h2 class="section-title">Weaver Storytelling Gallery</h2>
+    <p class="section-desc">Profile cards of the artisans behind every golden thread — their villages, their craft, their voice. Each story is a case for why this industry must survive.</p>
+  </div>
+
+  <div class="gallery-grid" id="weaverGrid">
+
+    <!-- Card 1 -->
+    <div class="weaver-card reveal" onclick="openModal('manoj')">
+      <div class="card-photo-placeholder" style="position:relative">
+        <span>🧓</span>
+        <p>Upper Assam · Field Interview</p>
+        <div class="card-video-badge">▶ Story</div>
+      </div>
+      <div class="card-body">
+        <div class="card-village">📍 Upper Assam</div>
+        <div class="card-name">Manoj Bora</div>
+        <div class="card-craft-tag">Thread Making · Weaving · Design</div>
+        <p class="card-story">"I start at 8 AM and work until 9 PM in festival season. I can tell a genuine Muga by simply touching it — but my children have no interest in learning."</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-years">40+ years experience</span>
+        <button class="card-btn">Read story →</button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="weaver-card reveal" onclick="openModal('kalyani')">
+      <div class="card-photo-placeholder" style="position:relative; background: linear-gradient(135deg, #E8D5B0, #C8922A22)">
+        <span>👩</span>
+        <p>Sivasagar · Community Leader</p>
+        <div class="card-video-badge">▶ Story</div>
+      </div>
+      <div class="card-body">
+        <div class="card-village">📍 Sivasagar District</div>
+        <div class="card-name">Kalyani Gogoi</div>
+        <div class="card-craft-tag">Enterprise · Community Organising</div>
+        <p class="card-story">One woman, one thousand weavers. Her cooperative earns ₹20–30 lakh per year and has become the model for what organised Muga enterprise can look like.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-years">~1,000 weavers led</span>
+        <button class="card-btn">Read story →</button>
+      </div>
+    </div>
+
+    <!-- Card 3 — Placeholder for field expansion -->
+    <div class="weaver-card reveal" style="opacity:0.6; cursor: default;">
+      <div class="card-photo-placeholder" style="background: linear-gradient(135deg, #E8E8E8, #D0D0D0)">
+        <span>➕</span>
+        <p>Your story here</p>
+      </div>
+      <div class="card-body">
+        <div class="card-village">📍 To be documented</div>
+        <div class="card-name">Next Artisan</div>
+        <div class="card-craft-tag">Field Research Ongoing</div>
+        <p class="card-story">This gallery grows with each field visit. Know an artisan whose story should be told? Get in touch with the research team to add their profile.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-years">Nominate a weaver</span>
+        <button class="card-btn" onclick="event.stopPropagation()">Contact →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="weave-divider"></div>
+
+<!-- CRAFT PASSPORT -->
+<section id="passport">
+  <div class="section-header reveal">
+    <span class="section-label">Craft Passport — DES</span>
+    <h2 class="section-title">Digital Record of Every<br>Handmade Step</h2>
+    <p class="section-desc">A beautiful, scannable document that traces who warped, who wove the border, who did the pallu — combining traceability with storytelling.</p>
+  </div>
+
+  <div class="passport-demo-wrap">
+    <!-- Passport Card -->
+    <div class="passport-card reveal">
+      <div class="passport-card-header">
+        <h3>🪡 Craft Passport</h3>
+        <span>GI Certified · 2025</span>
+      </div>
+      <div class="passport-meta">
+        <div class="meta-field">
+          <label>Passport ID</label>
+          <span>MUG-2025-0847</span>
+        </div>
+        <div class="meta-field">
+          <label>Cloth Type</label>
+          <span>Muga Mekhela Sador</span>
+        </div>
+        <div class="meta-field">
+          <label>Origin Village</label>
+          <span>Sualkuchi, Assam</span>
+        </div>
+        <div class="meta-field">
+          <label>Yarn Weight</label>
+          <span>42g / metre</span>
+        </div>
+        <div class="meta-field">
+          <label>Cocoon Source</label>
+          <span>Som-fed, Brahmaputra</span>
+        </div>
+        <div class="meta-field">
+          <label>GI Tag</label>
+          <span style="color:var(--sage)">✓ Verified</span>
+        </div>
+      </div>
+
+      <div class="passport-timeline">
+        <div class="timeline-step">
+          <div class="step-dot done">✓</div>
+          <div class="step-content">
+            <div class="step-title">Cocoon Harvest</div>
+            <div class="step-artisan">Ranjit Bora · Upper Assam</div>
+            <div class="step-date">Feb 14, 2025</div>
+            <div class="step-verified">✓ GPS verified</div>
+          </div>
+        </div>
+        <div class="timeline-step">
+          <div class="step-dot done">✓</div>
+          <div class="step-content">
+            <div class="step-title">Thread Reeling</div>
+            <div class="step-artisan">Mamoni Bora · Sualkuchi</div>
+            <div class="step-date">Feb 18–22, 2025</div>
+            <div class="step-verified">✓ Video documented</div>
+          </div>
+        </div>
+        <div class="timeline-step">
+          <div class="step-dot done">✓</div>
+          <div class="step-content">
+            <div class="step-title">Warping & Border Design</div>
+            <div class="step-artisan">Manoj Bora · Upper Assam</div>
+            <div class="step-date">Mar 2–5, 2025</div>
+            <div class="step-verified">✓ Master artisan</div>
+          </div>
+        </div>
+        <div class="timeline-step">
+          <div class="step-dot active">◎</div>
+          <div class="step-content">
+            <div class="step-title">Pallu Weaving</div>
+            <div class="step-artisan">Manoj Bora · Upper Assam</div>
+            <div class="step-date">In progress · Mar 2025</div>
+          </div>
+        </div>
+        <div class="timeline-step">
+          <div class="step-dot pending">5</div>
+          <div class="step-content">
+            <div class="step-title">Quality & GI Stamp</div>
+            <div class="step-artisan">Awaiting completion</div>
+            <div class="step-date">Est. April 2025</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="passport-qr-wrap">
+        <div class="qr-box">
+          <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="18" height="18" rx="1" fill="white"/>
+            <rect x="5" y="5" width="12" height="12" rx="0.5" fill="#1A1208"/>
+            <rect x="7" y="7" width="8" height="8" fill="white"/>
+            <rect x="30" y="2" width="18" height="18" rx="1" fill="white"/>
+            <rect x="33" y="5" width="12" height="12" rx="0.5" fill="#1A1208"/>
+            <rect x="35" y="7" width="8" height="8" fill="white"/>
+            <rect x="2" y="30" width="18" height="18" rx="1" fill="white"/>
+            <rect x="5" y="33" width="12" height="12" rx="0.5" fill="#1A1208"/>
+            <rect x="7" y="35" width="8" height="8" fill="white"/>
+            <rect x="24" y="24" width="4" height="4" fill="white"/>
+            <rect x="30" y="24" width="4" height="4" fill="white"/>
+            <rect x="36" y="24" width="4" height="4" fill="white"/>
+            <rect x="42" y="24" width="4" height="4" fill="white"/>
+            <rect x="24" y="30" width="4" height="4" fill="white"/>
+            <rect x="36" y="30" width="4" height="4" fill="white"/>
+            <rect x="24" y="36" width="4" height="4" fill="white"/>
+            <rect x="30" y="36" width="4" height="4" fill="white"/>
+            <rect x="42" y="36" width="4" height="4" fill="white"/>
+            <rect x="24" y="42" width="4" height="4" fill="white"/>
+            <rect x="36" y="42" width="4" height="4" fill="white"/>
+            <rect x="42" y="42" width="4" height="4" fill="white"/>
+          </svg>
+        </div>
+        <div class="qr-text">
+          <label>Scan to verify authenticity</label>
+          <p>Blockchain-anchored record · MUG-2025-0847</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info side -->
+    <div class="passport-info reveal">
+      <h3>Why Does Traceability Matter?</h3>
+      <p>The Craft Passport is a digital document issued for each piece of Muga silk — making every handmade step traceable, every artisan credited, every buyer informed. It's the antidote to counterfeiting and the foundation for premium pricing.</p>
+      <p>When a buyer scans the QR code on a Mekhela Sador, they see exactly whose hands touched the cloth — from cocoon harvest to final pallu weave.</p>
+
+      <ul class="passport-features">
+        <li>
+          <span class="feat-icon">🔗</span>
+          <span><strong>Step-by-step traceability</strong> — Who warped, who wove the border, who did the pallu. Every artisan credited by name and village.</span>
+        </li>
+        <li>
+          <span class="feat-icon">🛡️</span>
+          <span><strong>GI Act enforcement tool</strong> — Counterfeit cloth cannot produce a valid Passport. Buyers can distinguish real from fake instantly.</span>
+        </li>
+        <li>
+          <span class="feat-icon">📖</span>
+          <span><strong>Storytelling layer</strong> — Each step links to the artisan's profile, their village, and their story — creating emotional connection with buyers.</span>
+        </li>
+        <li>
+          <span class="feat-icon">💰</span>
+          <span><strong>Premium price justification</strong> — Passported cloth commands higher prices in luxury and sustainable fashion markets growing at 8–10% CAGR.</span>
+        </li>
+        <li>
+          <span class="feat-icon">📱</span>
+          <span><strong>Low-tech artisan input</strong> — Artisans log steps via WhatsApp voice note; coordinators digitise. No smartphone literacy required.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="weave-divider"></div>
+
+<!-- SOLUTIONS -->
+<section id="solution">
+  <div class="section-header reveal">
+    <span class="section-label">Proposed Interventions</span>
+    <h2 class="section-title">A Four-Part Revival Strategy</h2>
+    <p class="section-desc">Based on field interviews, literature review, and the Kalyani Gogoi model — practical steps that could turn the tide.</p>
+  </div>
+
+  <div class="solution-grid">
+    <div class="solution-tile reveal">
+      <div class="tile-tag soc">SOC</div>
+      <h3>Weaver Storytelling Gallery</h3>
+      <p>Profile cards — photo, name, village, video story. Humanises artisans for urban and global buyers. Builds emotional demand for authentic Muga.</p>
+      <span class="tile-num">01</span>
+    </div>
+    <div class="solution-tile reveal">
+      <div class="tile-tag des">DES</div>
+      <h3>Craft Passport</h3>
+      <p>Digital traceability document. Counters fakes, credits every artisan, enables premium pricing, and anchors GI enforcement with scannable proof.</p>
+      <span class="tile-num">02</span>
+    </div>
+    <div class="solution-tile reveal">
+      <div class="tile-tag mkt">MKT</div>
+      <h3>GI Enforcement & Awareness</h3>
+      <p>Buyer education campaigns, accessible complaint mechanisms for small artisans, and stricter penalties for counterfeit sellers — especially online.</p>
+      <span class="tile-num">03</span>
+    </div>
+    <div class="solution-tile reveal">
+      <div class="tile-tag pol">POL</div>
+      <h3>Loom Technology + Clusters</h3>
+      <p>Dobby/jacquard mechanisms and digital sales channels for artisan clusters — following the Kalyani Gogoi model of organised cooperative enterprise.</p>
+      <span class="tile-num">04</span>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" style="background: var(--parchment); padding: 80px 40px;">
+  <div class="section-header reveal" style="margin-bottom: 48px;">
+    <span class="section-label">The Research Team</span>
+    <h2 class="section-title">People Behind This Work</h2>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px;">
+    <div class="reveal" style="text-align:center; padding: 28px 20px; background: var(--cream); border: 1px solid var(--border);">
+      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold-pale),var(--gold));margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">👤</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:4px;">Praneeth</div>
+    </div>
+    <div class="reveal" style="text-align:center; padding: 28px 20px; background: var(--cream); border: 1px solid var(--border);">
+      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold-pale),var(--rust));margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">👤</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:4px;">Ashish</div>
+    </div>
+    <div class="reveal" style="text-align:center; padding: 28px 20px; background: var(--cream); border: 1px solid var(--border);">
+      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold-pale),var(--sage));margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">👤</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:4px;">Akash</div>
+    </div>
+    <div class="reveal" style="text-align:center; padding: 28px 20px; background: var(--cream); border: 1px solid var(--border);">
+      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold-pale),#5BA4CF);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">👤</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:4px;">Apratim</div>
+    </div>
+    <div class="reveal" style="text-align:center; padding: 28px 20px; background: var(--cream); border: 1px solid var(--border);">
+      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold-pale),var(--gold));margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">👤</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:4px;">Suhrudh</div>
+    </div>
+    <div class="reveal" style="text-align:center; padding: 28px 20px; background: var(--cream); border: 1px solid var(--border);">
+      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold-pale),var(--rust));margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">👤</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:4px;">Soham</div>
+    </div>
+    <div class="reveal" style="text-align:center; padding: 28px 20px; background: var(--cream); border: 1px solid var(--border);">
+      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold-pale),var(--sage));margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">👤</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:4px;">Karthik</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">मुगा · Muga Silk</div>
+      <p class="footer-desc">A field research and design intervention project documenting the challenges and futures of the Muga silk weaving community of Assam, India. April 2026.</p>
+    </div>
+    <div>
+      <h4>Sections</h4>
+      <ul>
+        <li><a href="#problem">The Crisis</a></li>
+        <li><a href="#gallery">Weaver Gallery</a></li>
+        <li><a href="#passport">Craft Passport</a></li>
+        <li><a href="#solution">Solutions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <ul>
+        <li><a href="#">Jamal et al. (2025) — Indialogs</a></li>
+        <li><a href="#">Saikia et al. (2024) — IJNRD</a></li>
+        <li><a href="#">Das (2021) — Rural Livelihood</a></li>
+        <li><a href="#">Field Interview, Upper Assam (2025)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Muga Silk Research Project · Field interviews conducted April 2025–2026</p>
+    <p>GI Tag registered 2006 · Antheraea assamensis · Brahmaputra Valley</p>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-manoj" onclick="closeModal('manoj')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Manoj Bora</h2>
+      <button class="modal-close" onclick="closeModal('manoj')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-meta">
+        <div class="modal-meta-field"><label>Village</label><span>Upper Assam</span></div>
+        <div class="modal-meta-field"><label>Experience</label><span>40+ years</span></div>
+        <div class="modal-meta-field"><label>Craft</label><span>Thread · Weaving · Design</span></div>
+        <div class="modal-meta-field"><label>Interviewed</label><span>2025</span></div>
+      </div>
+      <p>Manoj has been weaving since childhood — the sole practitioner in his household, working 8 AM to 9 PM during festival season. He makes thread from cocoons, plans designs and colour combinations, then weaves.</p>
+      <div class="modal-quote">"From my multiple years of experience, I can identify simply by touching and seeing the cloth whether it is pure Muga or has been adulterated with Tussar or polyester."</div>
+      <p>His three biggest challenges: climate change disrupting cocoon drying, counterfeit products stealing his designs and undercutting his prices, and his children's refusal to continue the craft — preferring hotel and service jobs outside Assam.</p>
+      <p>Despite this, Manoj wishes to continue as long as he can and keep developing new designs. His knowledge — tactile, embodied, generational — cannot be found in any manual.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-kalyani" onclick="closeModal('kalyani')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Kalyani Gogoi</h2>
+      <button class="modal-close" onclick="closeModal('kalyani')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-meta">
+        <div class="modal-meta-field"><label>District</label><span>Sivasagar, Assam</span></div>
+        <div class="modal-meta-field"><label>Weavers led</label><span>~1,000</span></div>
+        <div class="modal-meta-field"><label>Annual revenue</label><span>₹20–30 lakh</span></div>
+        <div class="modal-meta-field"><label>Model type</label><span>Cooperative enterprise</span></div>
+      </div>
+      <p>At 50 years old, Kalyani Gogoi has done what many said was impossible: organised nearly one thousand Muga silk weavers in Sivasagar into a functioning cooperative enterprise generating ₹20–30 lakh annually.</p>
+      <div class="modal-quote">"One woman, a thousand weavers — and proof that community organisation changes everything."</div>
+      <p>Her model is cited in the research literature as the clearest example of what community-level organisation can achieve. By pooling resources, accessing better markets, and maintaining quality standards collectively, her weavers earn more and have greater stability than individual artisans.</p>
+      <p>The Kalyani Gogoi model is a blueprint for how the Muga Silk industry could organise at scale — maintaining authenticity while competing in premium markets.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Intersection Observer for reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), 80 * [...reveals].indexOf(e.target) % 4 * 60);
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Modal
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+      document.body.style.overflow = '';
+    }
+  });
+
+  // Weave divider hover shimmer
+  document.querySelectorAll('.weave-divider').forEach(d => {
+    d.style.transition = 'opacity 0.3s';
+    d.addEventListener('mouseenter', () => d.style.opacity = '1');
+    d.addEventListener('mouseleave', () => d.style.opacity = '0.6');
+  });
+</script>
+</body>
+</html>
