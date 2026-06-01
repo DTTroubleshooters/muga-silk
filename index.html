@@ -130,6 +130,31 @@
       border: 1px solid var(--gold);
     }
     .btn-outline:hover { background: var(--gold); color: var(--cream); }
+    .btn-ppt {
+      background: transparent; color: var(--rust);
+      border: 1px solid var(--rust);
+    }
+    .btn-ppt:hover { background: var(--rust); color: var(--cream); }
+
+    /* ── PRESENTATION VIEWER ── */
+    #ppt-viewer-wrap {
+      display: none;
+      width: 100%; max-width: 960px;
+      margin: 40px auto 0;
+      position: relative;
+    }
+    #ppt-viewer-wrap.open { display: block; }
+    #ppt-viewer-wrap iframe {
+      width: 100%; aspect-ratio: 16 / 9;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      box-shadow: 0 12px 48px rgba(200,146,42,0.15);
+    }
+    .ppt-viewer-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px; display: block; text-align: left;
+    }
 
     /* ── SECTION SHARED ── */
     section { padding: 100px 40px; }
@@ -596,6 +621,14 @@
     <div class="hero-cta">
       <a href="#gallery" class="btn btn-primary">Meet the Weavers</a>
       <a href="#passport" class="btn btn-outline">Craft Passport</a>
+      <button class="btn btn-ppt" onclick="togglePresentation(this)">▶ View Presentation</button>
+    </div>
+    <div id="ppt-viewer-wrap">
+      <span class="ppt-viewer-label">📑 Troubleshooters — Full Presentation</span>
+      <iframe id="ppt-frame"
+        data-src="https://mahindraecolecentrale-my.sharepoint.com/:p:/g/personal/se24uari150_mahindrauniversity_edu_in/IQBcou4twk-1SpITEIK12ZQhATjE4x-pTTFu6nlEGJ9bA2s?e=bZ5fCd&action=embedview"
+        title="Troubleshooters Presentation" allowfullscreen>
+      </iframe>
     </div>
   </div>
 </section>
@@ -1048,6 +1081,18 @@
       document.body.style.overflow = '';
     }
   });
+
+  // Presentation viewer toggle
+  function togglePresentation(btn) {
+    const wrap = document.getElementById('ppt-viewer-wrap');
+    const frame = document.getElementById('ppt-frame');
+    const isOpen = wrap.classList.toggle('open');
+    if (isOpen && !frame.src.includes('sharepoint')) {
+      frame.src = frame.dataset.src;
+    }
+    btn.textContent = isOpen ? '✕ Close Presentation' : '▶ View Presentation';
+    if (isOpen) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   // Weave divider hover shimmer
   document.querySelectorAll('.weave-divider').forEach(d => {
